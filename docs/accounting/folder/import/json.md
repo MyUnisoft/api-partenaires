@@ -17,7 +17,10 @@ Les routes HTTP concernées;
 - <https://api.myunisoft.fr/api/v1/entry/temp> (permet la création de "factures en attentes").
 
 > [!NOTE]
-> Cet API ne permet pas la création de plusieurs écritures à la fois comme leur homologue FEC ou TRA+PJ.
+> Cet API crée une écriture par appel. Pour créer ou modifier plusieurs écritures en un seul appel, utilisez les routes décrites dans le guide [Création, modification et suppression d'écritures en lot](./json_batch.md).
+
+> [!TIP]
+> Sur `POST /entry`, un statut `502` indique que l'écriture n'a pas pu être traitée : rien n'a été enregistré, réessayez plus tard.
 
 ## Définition TypeScript d'une entrée au format JSON
 
@@ -581,6 +584,51 @@ Il vous suffit de copier-coller le schéma ci-dessus dans le formulaire de gauch
 ```
 
 </details>
+
+## Cabinets de commissaires-priseurs
+
+Lorsque le dossier appartient à un cabinet qui tient la comptabilité de commissaires-priseurs, l'écriture envoyée avec `POST /entry` est contrôlée selon les règles CNCJ **avant** d'être enregistrée. Ce statut est un paramètre du cabinet dans MyUnisoft : vous n'avez rien à préciser dans la requête.
+
+Pour les autres cabinets, rien ne change.
+
+### Règles contrôlées
+
+| champ | règle |
+| --- | --- |
+| `date_piece` | obligatoire, au format `AAAA-MM-JJ` ou `AAAAMMJJ`, date réelle, pas postérieure à la date du jour (heure de Paris) |
+| `entry_origin_partner_id` | obligatoire (texte ou nombre), identifiant de l'écriture chez le partenaire |
+| `entry_list` | au moins deux lignes, dont une au débit et une au crédit ; la somme des débits doit être égale à la somme des crédits, au centime près |
+| `entry_list[].debit` / `credit` | en euros, strictement positif, une seule face par ligne (débit **ou** crédit), au maximum 9 chiffres entiers et 2 décimales |
+| `entry_list[].piece2` | obligatoire, au moins 2 lettres ou chiffres, sans `,` `;` ni `"` |
+| `entry_list[].label` | obligatoire, au moins 2 lettres ou chiffres, sans `,` `;` ni `"` |
+| `entry_list[].deadline` | facultatif ; au format `AAAA-MM-JJ` ou `AAAAMMJJ`, pas antérieure à la date du jour (heure de Paris) |
+| `entry_list[].currency` | facultatif ; `EUR` uniquement |
+| `entry_id`, `id_source`, `date_creation`, `entry_list[].piece` | ne doivent pas être envoyés : ils sont attribués par MyUnisoft |
+| `entry_list[].lettrage`, `pointage_aa`, `pointage_mm`, `pointage_jj` | ne doivent pas être envoyés : ils sont posés par le lettrage et le rapprochement bancaire |
+
+### Réponse en cas de refus
+
+Si l'écriture enfreint une ou plusieurs règles, l'API retourne un status code `400` et **rien n'est enregistré**. Toutes les violations sont renvoyées en une seule fois. Un message qui concerne une ligne commence par `Line N:` (N à partir de 1, dans l'ordre de `entry_list`).
+
+> [!NOTE]
+> Cette erreur suit le format imposé par le cahier des charges de l'API partenaires : l'objet est à plat, sans propriété racine `error`.
+
+```json
+{
+  "code": "ERR-INVALID-ENTRY",
+  "message": "The entry payload breaks 2 accounting rules.",
+  "details": {
+    "violations": [
+      "Line 1: A line carries either a debit or a credit, never both.",
+      "The sum of the debits must equal the sum of the credits."
+    ]
+  }
+}
+```
+
+Corrigez chaque violation listée, puis renvoyez l'écriture.
+
+<p align="right">(<a href="#readme-top">retour en haut de page</a>)</p>
 
 ## Gestion des comptes tiers
 

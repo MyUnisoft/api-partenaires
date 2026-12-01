@@ -159,6 +159,10 @@ export default {
                   link: "/accounting/folder/import/json.md"
                 },
                 {
+                  text: "JSON en lot",
+                  link: "/accounting/folder/import/json_batch.md"
+                },
+                {
                   text: "FEC",
                   link: "/accounting/folder/import/fec.md"
                 },
