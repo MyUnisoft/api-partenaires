@@ -327,7 +327,6 @@ Pour `DELETE /entry/{entry_id}`, le statut, les en-têtes et le corps de la rép
 
 - **Ordre et numérotation** : les écritures sont enregistrées dans l'ordre du tableau `entries`. C'est ce qui garantit leur numérotation, et c'est aussi pourquoi un seul lot à la fois est accepté par dossier.
 - **Pas de reprise automatique d'un compte en doublon** : contrairement à `POST /entry`, une écriture dont un compte existe déjà avec le même code passe en `failed` dans le rapport.
-- **Cabinets de commissaires-priseurs** : les contrôles des règles CNCJ appliqués par `POST /entry` (voir [Cabinets de commissaires-priseurs](./json.md#cabinets-de-commissaires-priseurs)) ne sont pas appliqués aux écritures d'un lot.
 - **Interruption** : si le traitement d'un lot est interrompu côté MyUnisoft, il reprend à l'écriture suivant la dernière traitée, sans renvoyer celles déjà enregistrées.
 
 <p align="right">(<a href="#readme-top">retour en haut de page</a>)</p>
