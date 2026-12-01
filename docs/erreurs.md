@@ -68,9 +68,8 @@ Les codes d’erreurs (unique) sont les suivants;
 
 ### Écritures comptables
 
-Codes spécifiques aux routes d'écritures (voir les guides [JSON](./accounting/folder/import/json.md#cabinets-de-commissaires-priseurs) et [JSON en lot](./accounting/folder/import/json_batch.md#gestion-des-erreurs)) :
+Codes spécifiques aux routes d'écritures (voir le guide [JSON en lot](./accounting/folder/import/json_batch.md#gestion-des-erreurs)) :
 
-- **ERR-INVALID-ENTRY** (l'écriture enfreint une ou plusieurs règles CNCJ des cabinets de commissaires-priseurs, la liste est fournie dans `details.violations`).
 - **ERR-INVALID-ENTRY-BATCH** (le lot d'écritures est mal formé, la liste est fournie dans `details.violations`).
 - **ERR-ENTRY-BATCH-TOO-LARGE** (le lot dépasse le nombre maximum d'écritures, fourni dans `details.maxEntries`).
 - **ERR-ENTRY-BATCH-RUNNING** (un lot d'écritures est déjà en cours sur le dossier).
