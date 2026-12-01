@@ -66,6 +66,17 @@ Les codes d’erreurs (unique) sont les suivants;
 - **ERR-THIRD-PARTY-DISCONNECTED** (l'intégration a été déconnecté par un membre de l'équipe technique MyUnisoft, la raison sera fournie en message).
 - **ERR-API-UNDER-MAINTENANCE** (l'api n'est pas disponible pour cause de maintenance).
 
+### Écritures comptables
+
+Codes spécifiques aux routes d'écritures (voir les guides [JSON](./accounting/folder/import/json.md#cabinets-de-commissaires-priseurs) et [JSON en lot](./accounting/folder/import/json_batch.md#gestion-des-erreurs)) :
+
+- **ERR-INVALID-ENTRY** (l'écriture enfreint une ou plusieurs règles CNCJ des cabinets de commissaires-priseurs, la liste est fournie dans `details.violations`).
+- **ERR-INVALID-ENTRY-BATCH** (le lot d'écritures est mal formé, la liste est fournie dans `details.violations`).
+- **ERR-ENTRY-BATCH-TOO-LARGE** (le lot dépasse le nombre maximum d'écritures, fourni dans `details.maxEntries`).
+- **ERR-ENTRY-BATCH-RUNNING** (un lot d'écritures est déjà en cours sur le dossier).
+- **ERR-ENTRY-BATCH-NOT-FOUND** (le lot d'écritures est inconnu, expiré ou appartient à un autre dossier).
+- **ERR-MISSING-ACCOUNTING-FOLDER** (aucun dossier identifié, l'en-tête society-id est manquant avec un jeton cabinet).
+
 ### Limitation des requêtes
 
 En raison de la mise en place d'une limitation du nombre de requêtes, vous pouvez rencontrer les erreurs spécifiques suivantes :
