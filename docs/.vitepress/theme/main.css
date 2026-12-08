@@ -45,6 +45,18 @@ html.dark kbd {
   margin-bottom: 20px !important;
 }
 
+/* Animation du hero (16:9) : le thème par défaut la plafonne à 320px */
+.VPHomeHero .image-container .image-src {
+  max-width: 100%;
+  max-height: none;
+}
+
+@media (min-width: 960px) {
+  .VPHomeHero .image-container .image-src {
+    max-width: 520px;
+  }
+}
+
 .vp-doc table {
   width: 100%;
   display: table;
