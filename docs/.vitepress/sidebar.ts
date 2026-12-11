@@ -143,6 +143,14 @@ export default {
                 description: "Création et mise à jour d'un compte EDI"
               }),
               link: "/accounting/firm/create_update_compte_edi.md"
+            },
+            {
+              text: httpText({
+                method: "GET",
+                endpoint: "/balance_dynamique/v2?type=grouping_accounts",
+                description: "Récupérer le solde des comptes de regroupement"
+              }),
+              link: "/accounting/firm/grouping_accounts_balance.md"
             }
           ],
           collapsed: true

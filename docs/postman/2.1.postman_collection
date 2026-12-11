@@ -12554,7 +12554,7 @@
 										{
 											"key": "type",
 											"value": "",
-											"description": "OPTIONAL - 'aged' or 'compare'",
+											"description": "OPTIONAL - 'aged', 'compare' or 'grouping_accounts' (solde des comptes de regroupement, dossiers de ventes judiciaires)",
 											"disabled": true
 										},
 										{
