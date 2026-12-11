@@ -9,7 +9,7 @@ next: false
 
 # Récupérer le solde des comptes de regroupement
 
-Les comptes de regroupement totalisent les comptes auxiliaires situés sous leur racine, **sans compensation** entre les auxiliaires débiteurs et créditeurs. Ils sont propres aux dossiers de **ventes judiciaires**. Les écritures passées directement sur un compte de regroupement ne sont pas comptées : seuls les mouvements de ses comptes auxiliaires entrent dans le cumul.
+Les comptes de regroupement totalisent les comptes auxiliaires situés sous leur racine, **sans compensation** entre les auxiliaires débiteurs et créditeurs. Les écritures passées directement sur un compte de regroupement ne sont pas comptées : seuls les mouvements de ses comptes auxiliaires entrent dans le cumul.
 
 | Compte | Racine | Intitulé normatif |
 | --- | --- | --- |
@@ -123,7 +123,7 @@ Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par
     },
     {
       "account_number": "4671000",
-      "label": "Ventes judiciaires \u2013 Compte cr\u00e9diteur de regroupement des comptes auxiliaires",
+      "label": "Compte cr\u00e9diteur de regroupement des comptes auxiliaires",
       "debit": 9876,
       "credit": 0,
       "debit_balance": 9876,
@@ -133,7 +133,7 @@ Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par
     },
     {
       "account_number": "4672000",
-      "label": "Ventes judiciaires \u2013 Compte d\u00e9biteur de regroupement des comptes auxiliaires",
+      "label": "Compte d\u00e9biteur de regroupement des comptes auxiliaires",
       "debit": 0,
       "credit": 9000,
       "debit_balance": 0,
@@ -180,7 +180,7 @@ export interface GroupingAccountBalance {
 | `GBL21` | `start_date` invalide |
 | `GBL22` | `end_date` invalide |
 | `DATE3` | `start_date` postérieure à `end_date` |
-| `GBL7` | dossier hors ventes judiciaires |
+| `GBL7` | aucune donnée disponible pour le dossier |
 
 Le détail des codes est disponible dans la [gestion des codes d'erreurs](../../erreurs.md).
 

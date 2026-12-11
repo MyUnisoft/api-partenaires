@@ -133,7 +133,7 @@ Une liste de guides qui pourront certainement vous aider dans la réalisation de
 - [Récupérer les portefeuilles](./accounting/firm/wallets.md)
 - [Récupérer les comptes d'envoie EDI d'un dossier de production](./accounting/firm/compte_edi.md)
 - [Créer et mettre à jour un compte EDI](./accounting/firm/create_update_compte_edi.md)
-- [Récupérer le solde des comptes de regroupement (ventes judiciaires)](./accounting/firm/grouping_accounts_balance.md)
+- [Récupérer le solde des comptes de regroupement](./accounting/firm/grouping_accounts_balance.md)
 
 ### Guides sur les API comptabilités
 
