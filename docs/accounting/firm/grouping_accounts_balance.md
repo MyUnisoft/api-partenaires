@@ -9,13 +9,13 @@ next: false
 
 # Récupérer le solde des comptes de regroupement
 
-Les comptes de regroupement totalisent les comptes auxiliaires situés sous leur racine, **sans compensation** entre les auxiliaires débiteurs et créditeurs. Ils sont propres aux dossiers de **ventes judiciaires**.
+Les comptes de regroupement totalisent les comptes auxiliaires situés sous leur racine, **sans compensation** entre les auxiliaires débiteurs et créditeurs. Ils sont propres aux dossiers de **ventes judiciaires**. Les écritures passées directement sur un compte de regroupement ne sont pas comptées : seuls les mouvements de ses comptes auxiliaires entrent dans le cumul.
 
-| Compte | Racine | Intitulé |
+| Compte | Racine | Intitulé normatif |
 | --- | --- | --- |
 | `4011100` | `40111` | Fournisseurs de l'office |
 | `4011300` | `40113` | Fournisseurs liés aux comptes clients |
-| `4120000` | `412` | Clients — prestations de service facturées |
+| `4120000` | `412` | Clients – prestations de service facturées |
 | `4196300` | `41963` | Fonds détenus pour le compte des clients |
 | `4671000` | `4671` | Compte créditeur de regroupement des comptes auxiliaires |
 | `4672000` | `4672` | Compte débiteur de regroupement des comptes auxiliaires |
@@ -46,6 +46,8 @@ curl --location \
 
 Les montants sont cumulés de `start_date` à `end_date`. Pour obtenir le cumul de l'exercice, à-nouveaux compris, renseignez la date de début de l'exercice dans `start_date` (voir [Récupérer les exercices d'un dossier](../folder/exercices.md)).
 
+Comme la balance générale, les montants incluent les écritures non validées (brouillard).
+
 Les autres paramètres de la balance dynamique (`filter`, `cumul`, `compare`, `id_cycle`…) sont ignorés avec ce type.
 
 ## Réponse
@@ -58,7 +60,7 @@ La réponse contient les bornes retenues et une ligne par compte de regroupement
 | end_date | date de fin retenue | `string`, "YYYY-MM-DD" |
 | accounts | comptes de regroupement | `array` |
 | accounts[].account_number | numéro du compte de regroupement | `string` |
-| accounts[].label | intitulé du compte au plan du dossier | `string` |
+| accounts[].label | intitulé du compte au plan comptable du dossier (peut différer de l'intitulé normatif) | `string` |
 | accounts[].debit | cumul des débits des comptes auxiliaires | `number` |
 | accounts[].credit | cumul des crédits des comptes auxiliaires | `number` |
 | accounts[].debit_balance | somme des soldes débiteurs des comptes auxiliaires, en valeur absolue | `number` |
@@ -69,7 +71,7 @@ La réponse contient les bornes retenues et une ligne par compte de regroupement
 > [!NOTE]
 > Les soldes ne sont pas compensés : avec un auxiliaire du `4672000` débiteur de 1 000 et un autre créditeur de 200, la ligne renvoie `debit_balance` à 1 000 et `credit_balance` à 200. Les deux soldes peuvent donc être non nuls en même temps.
 
-Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par exemple `–` pour le tiret demi-cadratin).
+Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par exemple `\u2013` pour le tiret demi-cadratin, `\u00e9` pour `é`). Tout parseur JSON décode ces séquences.
 
 <details class="details custom-block">
   <summary>Retour JSON de l'API</summary>
@@ -91,7 +93,7 @@ Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par
     },
     {
       "account_number": "4011300",
-      "label": "Fournisseurs liés aux comptes clients",
+      "label": "Fournisseurs li\u00e9s aux comptes clients",
       "debit": 0,
       "credit": 0,
       "debit_balance": 0,
@@ -101,7 +103,7 @@ Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par
     },
     {
       "account_number": "4120000",
-      "label": "Clients – prestations de service facturées",
+      "label": "Clients \u2013 prestations de service factur\u00e9es",
       "debit": 10812,
       "credit": 11412,
       "debit_balance": 0,
@@ -111,7 +113,7 @@ Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par
     },
     {
       "account_number": "4196300",
-      "label": "Fonds détenus pour le compte des clients",
+      "label": "Fonds d\u00e9tenus pour le compte des clients",
       "debit": 0,
       "credit": 0,
       "debit_balance": 0,
@@ -121,7 +123,7 @@ Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par
     },
     {
       "account_number": "4671000",
-      "label": "Ventes judiciaires – Compte créditeur de regroupement des comptes auxiliaires",
+      "label": "Ventes judiciaires \u2013 Compte cr\u00e9diteur de regroupement des comptes auxiliaires",
       "debit": 9876,
       "credit": 0,
       "debit_balance": 9876,
@@ -131,7 +133,7 @@ Les caractères non ASCII des intitulés sont échappés au format `\uXXXX` (par
     },
     {
       "account_number": "4672000",
-      "label": "Ventes judiciaires – Compte débiteur de regroupement des comptes auxiliaires",
+      "label": "Ventes judiciaires \u2013 Compte d\u00e9biteur de regroupement des comptes auxiliaires",
       "debit": 0,
       "credit": 9000,
       "debit_balance": 0,
